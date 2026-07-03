@@ -1,3 +1,5 @@
+package clinicops;
+
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -80,14 +82,15 @@ public class ScannerHelper {
                 valid = true;
             } else {
                 System.out.println(">> Invalid mobile number. Must be 10 digits starting with 6-9. Try again.");
+                AuditLogger.logWarning("Invalid mobile number attempt: " + mobile);
             }
         }
         return mobile;
     }
 
     public static final String[] APPOINTMENT_SLOTS = {
-            "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM",
-            "04:00 PM", "04:30 PM", "05:00 PM", "05:30 PM", "06:00 PM", "06:30 PM", "07:00 PM", "07:30 PM"
+        "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM",
+        "04:00 PM", "04:30 PM", "05:00 PM", "05:30 PM", "06:00 PM", "06:30 PM", "07:00 PM", "07:30 PM"
     };
 
     public static String selectSlotFromList(Scanner scanner) {
@@ -98,7 +101,7 @@ public class ScannerHelper {
             }
             System.out.print("  Select a slot number: ");
             int choice = readInt(scanner);
-
+            
             if (choice >= 1 && choice <= APPOINTMENT_SLOTS.length) {
                 return APPOINTMENT_SLOTS[choice - 1];
             }

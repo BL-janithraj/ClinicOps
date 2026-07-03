@@ -1,3 +1,5 @@
+package clinicops;
+
 /**
  * Enum for Doctor Shift timings.
  */

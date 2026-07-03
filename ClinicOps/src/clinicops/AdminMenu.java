@@ -1,3 +1,5 @@
+package clinicops;
+
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -24,7 +26,7 @@ public class AdminMenu {
                     handleBulkEntry(scanner);
                     break;
                 case 3:
-                    System.out.println(">> [Placeholder] Audit - To be implemented.");
+                    AuditLogger.viewLogs();
                     break;
                 case 4:
                     displayDoctors();
@@ -66,8 +68,8 @@ public class AdminMenu {
 
         Doctor doctor = new Doctor(id, name, specialization, experience, shift);
         doctorList.add(doctor);
-
         System.out.println(">> Doctor registered successfully! ID: " + id);
+        AuditLogger.logInfo("Doctor registered manually: " + name + " (ID: " + id + ")");
     }
 
     private static void displayDoctors() {
@@ -92,18 +94,23 @@ public class AdminMenu {
         return doctorList;
     }
 
+    /**
+     * Handles bulk entry of doctors from a CSV file.
+     */
     private static void handleBulkEntry(Scanner scanner) {
         System.out.println("\n--- Bulk Entry (Doctors) ---");
         String filePath = ScannerHelper.readNonEmptyString(scanner, "  Enter the CSV file path: ");
-
+        
         ArrayList<Doctor> newDoctors = FileHandler.loadDoctorsFromCsv(filePath, idCounter, doctorList);
-
+        
         if (!newDoctors.isEmpty()) {
             doctorList.addAll(newDoctors);
             idCounter += newDoctors.size();
             System.out.println(">> " + newDoctors.size() + " doctors successfully imported!");
+            AuditLogger.logInfo("Bulk uploaded " + newDoctors.size() + " doctors from " + filePath);
         } else {
-            System.out.println(">> No valid doctors imported from the file.");
+            System.out.println(">> No new doctors were imported.");
+            AuditLogger.logWarning("Bulk upload attempted from " + filePath + " but no new doctors imported.");
         }
     }
 }

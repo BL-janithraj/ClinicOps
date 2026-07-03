@@ -1,3 +1,5 @@
+package clinicops;
+
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -66,7 +68,7 @@ public class FrontDeskMenu {
         System.out.println("\n--- Register New Patient ---");
 
         String mobileNumber = ScannerHelper.readMobileNumber(scanner, "  Enter Mobile Number (10 digits): ");
-
+        
         Patient existingPatient = findPatientByMobile(mobileNumber);
         if (existingPatient != null) {
             System.out.println(">> RECORD FOUND: This patient is already registered.");
@@ -81,9 +83,10 @@ public class FrontDeskMenu {
 
         String id = String.format("P%04d", patientIdCounter++);
         Patient patient = new Patient(id, name, gender, age, mobileNumber);
-
+        
         patientList.add(patient);
         System.out.println(">> Patient registered successfully! ID: " + id);
+        AuditLogger.logInfo("Patient registered: " + name + " (ID: " + id + ")");
     }
 
     /**
@@ -134,12 +137,12 @@ public class FrontDeskMenu {
         }
 
         String selectedSlot = ScannerHelper.selectSlotFromList(scanner);
-
+        
         System.out.println("\n  Select Required Specialization:");
         Specialization reqSpec = ScannerHelper.readEnumChoice(scanner, Specialization.values());
 
         ArrayList<Doctor> allDoctors = AdminMenu.getDoctorList();
-
+        
         if (allDoctors.isEmpty()) {
             System.out.println(">> No doctors available in the system.");
             return;
@@ -158,12 +161,13 @@ public class FrontDeskMenu {
             // Select a random available doctor
             java.util.Random rand = new java.util.Random();
             Doctor assignedDoctor = availableDoctors.get(rand.nextInt(availableDoctors.size()));
-
+            
             assignedDoctor.bookSlot(selectedSlot);
             Appointment appointment = new Appointment(patient, assignedDoctor, selectedSlot);
-
+            
             System.out.println("\n>> Appointment Booked Successfully!");
             System.out.println("   " + appointment);
+            AuditLogger.logInfo("Appointment booked for Patient: " + patient.getName() + " with Doctor: " + assignedDoctor.getName() + " at Slot: " + selectedSlot);
         }
     }
 }

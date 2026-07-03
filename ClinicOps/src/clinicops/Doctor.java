@@ -1,3 +1,5 @@
+package clinicops;
+
 /**
  * UC4: Doctor class with Enum fields for Specialization and Shift.
  */
