@@ -54,6 +54,7 @@ public class ScannerHelper {
         while (!valid) {
             System.out.print(prompt);
             try {
+                
                 value = scanner.nextInt();
                 valid = true;
             } catch (InputMismatchException e) {
